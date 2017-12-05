@@ -1,6 +1,6 @@
-An old namespace we used for our first product is the `eponai.common.database.functions` namespace. It contains a macro for defining functions that can be used from ClojureScript and Clojure as well as a Datomic function. 
+`eponai.common.database.functions` is an old namespace that we used for our first product. It contains a macro for defining functions that can be used from ClojureScript and Clojure as well as a Datomic function. 
 
-Datomic functions is that they are just data. That they can be sent over the wire, stored in Datomic, read back out and executed. You can create Datomic functions with the `datomic.api/function` call which takes code, params, language and which namespaces to require. The problem is that you can't freely split functions apart and reuse functionally, as you normaly do with functions. There's (to my knowledge) no way to compose these functions. So we created a `def-dbfn` macro to allow us to define these functions like `clojure.core/defn`, use them from Clojure and ClojureScript as well as get a composed `datomic.api/function`.
+A Datomic function is just data. That they can be sent over the wire, stored in Datomic, read back out and executed. You can create Datomic functions with `datomic.api/function` which takes code, params, language and which namespaces to require and import. The problem is that you can't freely split these functions apart to reuse functionally as you normally do with functions, and there's (to my knowledge) no way to compose these functions. So we created a `def-dbfn` macro to allow us to define these functions like `clojure.core/defn`, use them from Clojure and ClojureScript as well as get a composed `datomic.api/function`.
 
 ## Usage
 
