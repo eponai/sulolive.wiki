@@ -34,11 +34,11 @@ In this example we'll define 2 functions, `silent-cas` and `silent-cas-update`.
 (def-dbfn silent-cas-update 
           {:requires ['[datomic.api]]
            :deps     [{:dbfn silent-cas
-           ;; Uses this symbol for a let to surround the body of this code.
-           ;; Was originally used to use different implementations of the var.
-           :provides 'silent-cas
-           ;; Can optionally memoize the function it depends on.
-           :memoized? false}]}
+                       ;; Uses this symbol for a let to surround the body of this code.
+                       ;; Was originally used to use different implementations of the var.
+                       :provides 'silent-cas
+                       ;; Can optionally memoize the function it depends on.
+                       :memoized? false}]}
   [db entity attr value f]
   (silent-cas db entity attr value (f (get (datomic.api/entity db entity) attr))))
 
