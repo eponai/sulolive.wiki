@@ -54,4 +54,4 @@ In this example we'll define 2 functions, `silent-cas` and `silent-cas-update`.
 
 ```
 
-Note: after having written the example, I realize that you can't pass a function - as I have in the examples - to the database function. Hopefully you get the idea anyway.
+Note: After having written the example, I realize that you can't pass a function - as I have in the examples - to the database function. Hopefully you get the idea anyway.
