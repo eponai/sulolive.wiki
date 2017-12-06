@@ -58,3 +58,22 @@ In this example we'll create a UI component that:
                               (dom/span nil (str (msg/message response)))
                               (dom/span nil (str "Error: " (msg/message response))))))))))))
 ```
+
+## Implementation notes
+For more information about the implementation, see:
+
+[UI API: `eponai.client.parser.message`](https://github.com/eponai/sulolive/blob/master/src/eponai/client/parser/message.cljc)
+
+[Server parser: `eponai.common.parser`](https://github.com/eponai/sulolive/blob/master/src/eponai/common/parser.cljc)
+
+The parser contains a `multi-method` for defining success or error messages for each mutation. The `multi-method` is called after each return of a `mutate` function with the same arguments as the `mutate` function, with the addition of what the mutate returned or the exception it threw if there was an error.
+
+We've added some sugar to our server `reads` and `mutates`. In that sugar you can see `:success` and `:error` keys being defined for mutations. Those two keys corresponds to what will be sent to the client. 
+
+Check out the server mutate namespace if you want to see how we're defining these success and error responses:
+
+[Server usage: `eponai.server.parser.mutate`](https://github.com/eponai/sulolive/blob/master/src/eponai/server/parser/mutate.clj)
+
+Here's how we call the server message `multi-method` in a parser middleware:
+
+[Server parser middleware: `eponai.common.parser`](https://github.com/eponai/sulolive/blob/master/src/eponai/common/parser.cljc#L559)
