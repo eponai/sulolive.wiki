@@ -2,17 +2,11 @@ Other times when we’ve built UI’s that have to communicate with a remote ser
 
 To get back the power of being able to wait for responses synchronously, we tag each action with an ID and we associate the response from the server with this ID. We've created a namespace for using these messages this which is `eponai.client.parser.message`.
 
-This fine grained control of mutation responses is usually not needed, as the component's query is describing what it needs from the app-state/database. This level of control is needed when the UI needs to await data (block interactions) from the server until the UI can progress to the state.
+This fine grained control of mutation responses is usually not needed, as the component's query is describing what it needs from the app-state/database. This level of control is needed when the UI needs to await data from the server and possibly block user interactions, until the UI can progress to the state.
 
-<enter some more thoughts and how to define these messages on the server>.
-<a message can be anything transmittable via transit>
-<add example usages>
+## Using messages from a UI component
 
-## Usages
-
-We'll show you how we use the `eponai.client.parser.message` namespace from the UI, as well as how we define messages on the server.
-
-### Using messages in the UI
+We'll show you how we use the `eponai.client.parser.message` namespace from the UI.
 
 In this example we'll create a UI component that:
 1. Can trigger mutations
@@ -64,5 +58,3 @@ In this example we'll create a UI component that:
                               (dom/span nil (str (msg/message response)))
                               (dom/span nil (str "Error: " (msg/message response))))))))))))
 ```
-
-### Defining messages from the server
