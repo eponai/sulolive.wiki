@@ -19,4 +19,5 @@ Here are some ideas off the top of our heads:
 * Parse the html returned to by the server to validate some properties. 
 * Define properties for each mutation and run them full stack.
 * Define properties for each route on the site, walk the application by parsing html and triggering the anchor tags.
+
 We think there's a lot of unexplored power here. 
