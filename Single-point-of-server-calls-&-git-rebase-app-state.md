@@ -12,7 +12,7 @@ Having an automatic git-rebase-like state transition for remote responses makes 
 
 Here's the down side. Because all optimistic updates has to be applied in the same order they we're applied originally, we only send one request at a time, incase we have to re-send requests. This trade off has been ok for us since requests group together mutations and reads.
 
-It's also very easy to fake the requests when they're all in one function, making it easy to test our code in different ways.
+It's also very easy to fake the requests when they're all in one function, making it easy to test our code in different ways. See our page on [Full Stack Testing](https://github.com/eponai/sulolive/wiki/Full-stack-testing)
 
 See: 
 ```
