@@ -59,3 +59,6 @@ Usage and incrementally updated index whenever products are added to datomic: [`
  ["a b c d" 0]]  ;; "Elapsed time: 202.673805 msecs"
 
 ```
+
+## TODO
+Mention `match-next-word`
