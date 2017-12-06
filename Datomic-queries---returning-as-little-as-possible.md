@@ -13,8 +13,7 @@ We briefly thought about extending the API explained above to Datascript, but we
 
 Implementing `(d/since (d/history db) old-db)` for datascript could mean that our reads on the client would all incrementally update.
 
-Sean Tempesta implemented a diff for datascript's btsets:
-https://clojurians.slack.com/files/seantempesta/F5G2U3HV2/datascript-diff_cljs.clj
+Sean Tempesta implemented a diff for datascript's btsets: <unfortunately the link does not exist. Why didn't we download the source?> 🤦‍♂️
 
 Transacting the result of `(datoms-diff ..)` to a new db is equivalent to `d/since`.
 Calculating this `d/since` is eager though, we need it to be lazy.
