@@ -14,7 +14,7 @@ Here's the down side. Because all optimistic updates has to be applied in the sa
 
 It's also very easy to fake the requests when they're all in one function, making it easy to test our code in different ways. See our page on [Full Stack Testing](https://github.com/eponai/sulolive/wiki/Full-stack-testing)
 
-See: 
+Code where we implemented the send function with "git rebase" like functionality: 
 ```
 eponai.client.backend
 ```
