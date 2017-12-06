@@ -18,6 +18,8 @@ Here we're defining a UI component, getting a component and using the component'
 ```clj
 (ns eponai.web.ui_component
   (:require
+    [om.next :as om :refer [defui]]
+    [om.dom :as dom]
     ;; Requiring the shared namespace so we can access the components.
     [eponai.common.shared :as shared]
     [eponai.web.login :as login]))
