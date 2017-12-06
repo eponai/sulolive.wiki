@@ -35,28 +35,28 @@ In this example we'll create a UI component that:
   Object
   (render [this]
     (dom/div nil
-                  ;; When clicking this button, we'll do an om transact! to greet the server.
-                  ;; msg/om-transact! transact the query and store the ID for this mutation in the
-                  ;; component, so we can look it up later.
+      ;; When clicking this button, we'll do an om transact! to greet the server.
+      ;; msg/om-transact! transact the query and store the ID for this mutation in the
+      ;; component, so we can look it up later.
       (dom/button {:onClick #(msg/om-transact! this `[(server/greet {:client-message "Hello server"})])}
                   "Send greeting to server!")
-            ;; Here we're getting the latest response we've gotten from the server for a specific action
-            ;; in this case 'server/greet
+      ;; Here we're getting the latest response we've gotten from the server for a specific action
+      ;; in this case 'server/greet
       (let [response (msg/last-message this 'server/greet)]
-              ;; If we've never done an action, there's no response. (Responses can also be cleared if needed).
+        ;; If we've never done an action, there's no response. (Responses can also be cleared if needed).
         (when (some? response)
           (dom/div nil
-                          ;; We can check if the response has been sent but not yet received.
+            ;; We can check if the response has been sent but not yet received.
             (dom/span nil (if (msg/pending? response) 
                             "Awaiting response..."
                             "Server responded with: "))
-                          ;; If we've received the response (it is finalized), we can check if it
-                          ;; was a success or if an error occurred.
+            ;; If we've received the response (it is finalized), we can check if it
+            ;; was a success or if an error occurred.
             (dom/span nil (if (msg/final? response)
                             (if (msg/success? response)
-                              ;; We get the message from the response by calling the message function.
-                              ;; We accept any responses that can be sent via cognitect's transit library.
-                              ;; Which that we can return arbitrary data in our responses which is really nice.
+            ;; We get the message from the response by calling the message function.
+            ;; We accept any responses that can be sent via cognitect's transit library.
+            ;; Which that we can return arbitrary data in our responses which is really nice.
                               (dom/span nil (str (msg/message response)))
                               (dom/span nil (str "Error: " (msg/message response))))))))))))
 ```
