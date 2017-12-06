@@ -2,10 +2,10 @@ Using Stuart Sierra’s Component library worked well for us on the server. Havi
 
 We took the same concept to our client, sticking the entire “client system map” or “client components” in the om.next reconciler’s `:shared` map. This gave us the same power to select which version components to use at dev/demo/production time. The `:shared` map is passed to each ui component and it’s also available for the `om.next/parser` functions.
 
-We didn't use use the Component library for our `:shared` map. We created our own small library which also has the property of instantiate the components lazily (whenever they are used). This works well with ClojureScript’s module loading system, because only the namespaces using the components in the `:shared` map will reference the component’s namespace, and ClojureScript will try to move these components into the smallest possible module. See: 
-```
-eponai.common.shared
-```
+We didn't use use the Component library for our `:shared` map. We created our own small library which also has the property of instantiate the components lazily (whenever they are used). This works well with ClojureScript’s module loading system, because only the namespaces using the components in the `:shared` map will reference the component’s namespace, and ClojureScript will try to move these components into the smallest possible module. 
+
+See implementation: 
+[`eponai.common.shared`](https://github.com/eponai/sulolive/blob/master/src/eponai/common/shared.cljc)
 
 All the components created by this namespace are cached and meant to be used as singletons.
 
@@ -74,3 +74,8 @@ Code for a new component:
           "Yo")))))
 
 ```
+
+### Resetting stateful components
+
+If you're using figwheel and you want to be able to reset components to their initial state on reload, call the 
+`eponai.common.shared/clear-components!` function. This will reset the component cahce and return a new component when the `eponai.common.shared/by-key` is called.
