@@ -38,8 +38,10 @@ In this example we'll create a UI component that:
       ;; When clicking this button, we'll do an om transact! to greet the server.
       ;; msg/om-transact! transact the query and store the ID for this mutation in the
       ;; component, so we can look it up later.
-      (dom/button {:onClick #(msg/om-transact! this `[(server/greet {:client-message "Hello server"})])}
-                  "Send greeting to server!")
+      (dom/button 
+        {:onClick #(msg/om-transact! this 
+                      `[(server/greet {:client-message "Hello server"})])}
+        "Send greeting to server!")
       ;; Here we're getting the latest response we've gotten from the server for a specific action
       ;; in this case 'server/greet
       (let [response (msg/last-message this 'server/greet)]
