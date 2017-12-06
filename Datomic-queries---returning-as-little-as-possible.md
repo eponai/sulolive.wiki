@@ -7,3 +7,15 @@ What we end up returning from the server is anything that datomic’s and datasc
 We’ve always been unsure how scalable or performant this approach is, and we unfortunately didn’t get to try it at a large scale.
 
 Check out the `one` and `all` functions in the `eponai.server.datomic.query` namespace. Their signature is `[db db-history pull-pattern entity-query]`, where the db-history is filtered with `datomic.api/since` with a t of the last time the entity was called, and the entity-query is a query in our format described in a previous highlight.
+
+## Extending the API to Datascript
+We briefly thought about extending the API explained above to Datascript, but we never got time to do it. Here are some notes I found in our internal Jira.
+
+Implementing `(d/since (d/history db) old-db)` for datascript could mean that our reads on the client would all incrementally update.
+
+Sean Tempesta implemented a diff for datascript's btsets:
+https://clojurians.slack.com/files/seantempesta/F5G2U3HV2/datascript-diff_cljs.clj
+
+Transacting the result of `(datoms-diff ..)` to a new db is equivalent to `d/since`.
+Calculating this `d/since` is eager though, we need it to be lazy.
+In addition to `d/since` we need `d/history`, which enables one to query for `[e a v tx added?]` instead of just `[e a v t]`.
