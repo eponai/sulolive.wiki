@@ -11,15 +11,16 @@ We created a small libraries to easier create and compose datomic queries. Our d
 ```
 ### Example
 ```clj
-;; Given a first name and last name prefixes, find users matching both.
+;; Given a first name and keywords describing the person, create a
+;; query finding users matching the description.
 (def query
-  {:where    '[[?e :user/first-name ?first-name]
-               [?e :user/last-name ?last-name]]
-   :symbols  {'?first-name  "Petter"
-              '[?name-prefix ...] ["Er" "Gr"]}
-   :fulltext '[{:attr   :user/last-name
-                :arg    ?name-prefix
-                :return [[?user ?last-name]]}]}
+  {:where    '[[?e :user/first-name  ?first-name]
+               [?e :user/description ?description]]
+   :symbols  {'?first-name     "Jessica"
+              '[?keywords ...] ["clojure" "dev"]}
+   :fulltext '[{:attr   :user/description
+                :arg    ?keywords
+                :return [[?user ?description _ ?score]]}]}
 
 ;; Given this query, we can now use it in different ways.
 
@@ -32,7 +33,7 @@ We created a small libraries to easier create and compose datomic queries. Our d
 (db/all-with db query)
 
 ;; Specify our own find pattern:
-(db/find-with db (db/merge-query query {:find '[[?user ?first-name]]})
+(db/find-with db (db/merge-query query {:find '[[?user ?description (max ?score)]]})
 
 ;; Note: db/merge-query can merge any of the keys, so we can for example 
 ;;       more symbols, where-clauses or fulltext searches, any time we want.
