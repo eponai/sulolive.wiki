@@ -60,4 +60,4 @@ We found that we usually just want to return one or many datoms matching the que
 
 Using `one-with` and `all-with` reads quite nicely in the code as well. If you want to use your own find-pattern, use `(db/find-with db query)`.
 
-The functions in the entire `eponai.common.database` library is made to work with both datomic and datascript. The functions will do protocol dispatch on the database-connection or database-value argument.
+The functions in the entire [`eponai.common.database`](https://github.com/eponai/sulolive/blob/master/src/eponai/common/database.cljc) library is made to work with both datomic and datascript. The functions will do protocol dispatch on the database-connection or database-value argument.
