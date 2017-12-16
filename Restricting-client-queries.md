@@ -3,6 +3,6 @@ We've solved this by having arbitrary levels of authentication at each "root-que
 
 Files of interest:
 
-* [`src/eponai/server/parser/read.clj`](https://github.com/eponai/sulolive/blob/master/src/eponai/server/parser/read.cljc)
+* [`src/eponai/server/parser/read.clj`](https://github.com/eponai/sulolive/blob/master/src/eponai/server/parser/read.clj)
 * [`src/eponai/common/auth.cljc`](https://github.com/eponai/sulolive/blob/master/src/eponai/common/auth.cljc)
-* [`src/eponai/server/datomic/filter.clj`](https://github.com/eponai/sulolive/blob/master/src/eponai/server/datomic/filter.cljc)
+* [`src/eponai/server/datomic/filter.clj`](https://github.com/eponai/sulolive/blob/master/src/eponai/server/datomic/filter.clj)
