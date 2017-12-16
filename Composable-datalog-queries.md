@@ -42,7 +42,7 @@ We created a small libraries to easier create and compose datomic queries. Our d
 
 ### Library properties
 * Queries can be merged with other queries using `(merge-query base addition)`.
-* Values usually passed as extra arguments to `datomic.api/q` is passed to the `:symbols` map.
+* Values normally passed as extra arguments to `datomic.api/q` is passed to the `:symbols` map.
 * Rules are passed as 0-arity functions that return rules. They are deduped before query is executed.
 * Separate and combined functions for pull:
   * `(db/pull db pattern id)`
