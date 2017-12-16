@@ -2,8 +2,7 @@ Graph QL and om.next like systems with client-side queries need to make sure tha
 We've solved this by having arbitrary levels of authentication at each "root-query", and every attribute walked by the client-side provided query is checked against a filter, that can decide whether the user should have access to the data.
 
 Files of interest:
-```
-src/eponai/common/auth.cljc
-src/eponai/server/parser/read.clj
-src/eponai/server/datomic/filter.clj
-```
+
+* [`src/eponai/common/auth.cljc`](https://github.com/eponai/sulolive/blob/master/src/eponai/common/auth.cljc)
+* [`src/eponai/server/parser/read.clj`](https://github.com/eponai/sulolive/blob/master/src/eponai/server/parser/read.cljc)
+* [`src/eponai/server/datomic/filter.clj`](https://github.com/eponai/sulolive/blob/master/src/eponai/server/datomic/filter.cljc)
