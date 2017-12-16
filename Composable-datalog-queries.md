@@ -33,7 +33,8 @@ We created a small libraries to easier create and compose datomic queries. Our d
 (db/all-with db query)
 
 ;; Specify our own find pattern:
-(db/find-with db (db/merge-query query {:find '[[?user ?description (max ?score)]]})
+(db/find-with db (db/merge-query query 
+                                 {:find '[[?user ?description (max ?score)]]})
 
 ;; Note: db/merge-query can merge any of the keys, so we can for example 
 ;;       more symbols, where-clauses or fulltext searches, any time we want.
