@@ -20,7 +20,7 @@ We created a small libraries to easier create and compose datomic queries. Our d
               '[?keywords ...] ["clojure" "dev"]}
    :fulltext '[{:attr   :user/description
                 :arg    ?keywords
-                :return [[?user ?description _ ?score]]}]}
+                :return [[?e ?description _ ?score]]}]}
 
 ;; Given this query, we can now use it in different ways.
 
