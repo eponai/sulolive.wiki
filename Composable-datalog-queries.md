@@ -54,6 +54,6 @@ We created a small libraries to easier create and compose datomic queries. Our d
   * :db - optional db symbol, defaults to `$`
 
 ### Omitting :find from queries
-We found that we usually just want to return one or many datoms matching the query, so we usually don't supply a find pattern, and instead call our functions `(db/one-with db query)` or `(db/all-with db query)`, which adds the `[?e .]` or `[?e ...]` find pattern respectively. Using `one-with` and `all-with` reads quite nicely in the code as well. If one wants to use their own find-pattern, one should use `(db/find-with db query)`.
+We found that we usually just want to return one or many datoms matching the query, so we usually don't supply a find pattern, and instead call our functions `(db/one-with db query)` or `(db/all-with db query)`, which adds the `[?e .]` or `[[?e ...]]` find pattern respectively. Using `one-with` and `all-with` reads quite nicely in the code as well. If one wants to use their own find-pattern, one should use `(db/find-with db query)`.
 
 The functions in the entire `eponai.common.database` library is made to work with both datomic and datascript. The functions will do protocol dispatch on the database-connection or database-value argument.
