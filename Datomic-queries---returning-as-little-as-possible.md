@@ -1,6 +1,6 @@
 One of the value propositions of om.next is that clients have the power to decide what data they want to receive from the server. Clients that require less data can retrieve smaller payloads than clients that require more data, without modifying the API. To bring this idea home for a longer session of client requests, we’re only transmitting any new changes to the attributes a client wants. We’re able to walk the pattern the client provides for each root query, and return only data that’s changed on that path.
 
-What we end up returning from the server is anything that datomic’s and datascript’s `transact!` function can take as the last argument, i.e. transaction data. Transaction data can either be data surfaced by `pull` or it can be datoms. Datoms are sorted by their transaction/tx number and pulled data is appened at the bottom, as pull refers to what's true "now".
+What we end up returning from the server is anything that datomic’s and datascript’s `transact!` function can take as the last argument, i.e. transaction data. Transaction data can either be data surfaced by `pull` or it can be datoms. Datoms are sorted by their transaction/tx number and pulled data is appened at the bottom, as pulled data refers to what's currently true.
 
 We’ve always been unsure how scalable or performant this approach is, and we unfortunately didn’t get to try it at a large scale.
 
