@@ -11,14 +11,14 @@ We created a small libraries to easier create and compose datomic queries. Our d
 ```
 ### Example
 ```clj
-;; Given a first name and last names, find users matching both.
+;; Given a first name and last name prefixes, find users matching both.
 (def query
   {:where    '[[?e :user/first-name ?first-name]
                [?e :user/last-name ?last-name]]
    :symbols  {'?first-name  "Petter"
-              '[?names ...] ["Eriksson" "Gren"]}
+              '[?name-prefix ...] ["Er" "Gr"]}
    :fulltext '[{:attr   :user/last-name
-                :arg    ?names
+                :arg    ?name-prefix
                 :return [[?user ?last-name]]}]}
 
 ;; Given this query, we can now use it in different ways.
